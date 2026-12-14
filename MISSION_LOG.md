@@ -250,3 +250,105 @@ training loop?
 - Clear existing gradients.
 - Perform backpropagation.
 - Update weights using the optimizer.
+
+## Mission 04 - Give It a Memory
+
+### Checkpoint Evidence
+
+- Token IDs: torch.Size([32, 64])
+- Token vectors: torch.Size([32, 64, 64])
+- Context vectors: torch.Size([32, 64, 64])
+- Logits: torch.Size([32, 64, 65])
+- Initial loss: 4.1311
+- Result: Mission 04 checkpoint passed.
+
+### Experiment
+
+I compared causal averaging with an identity
+matrix using identical initial weights and
+500 training steps for each model.
+
+I expected access to previous characters to
+potentially improve next-character prediction.
+
+### Actual Results
+
+Causal averaging initial loss: 4.1311
+Causal averaging final loss: 3.0995
+
+Identity matrix initial loss: 4.4321
+Identity matrix final loss: 2.4777
+
+Causal averaging generation:
+
+
+IFO: aeafnte tn'
+nTeg tdua mddhhaandoe ,ep:ecsn,uuhe t mogo- An 
+
+lapvwisernIoI es,orgoep
+sAwelu. tIc iyn,edede
+yRdf lat m
+n,E oio tps
+b hthaumsan er url hategps mt m:chanreH hteenhdhiete-isbwu
+orhice
+
+Identity matrix generation:
+
+
+Whit asafnte tid, te otheared tharnd he, preckn,
+
+Henthim, achile lapiwisers we burorean,
+TAneluprt, ody;
+Idedeve d tlde mang yofowhes
+brothangean t.
+
+Fl hathapr me machand-He.
+Fen d iere--sthurore ce
+
+### Interpretation
+
+The identity matrix unexpectedly achieved a
+lower training loss than causal averaging.
+
+Its generated output also contained more
+recognizable words and character combinations.
+
+Causal averaging assigns equal weight to
+available previous positions, which can dilute
+important information about the current token.
+
+The identity matrix preserves information
+about the current token without mixing it
+with previous positions.
+
+This demonstrates why learned attention is
+important. A model should learn which positions
+are relevant instead of weighting them equally.
+
+Lower training loss alone does not establish
+better generalization to unseen data.
+
+### Comprehension Questions
+
+1. Why is a token ID not enough?
+Why do we need embeddings?
+
+Token IDs are numerical identifiers that do
+not inherently represent relationships between
+characters. Embeddings provide trainable vector
+representations that allow the model to learn
+useful relationships between tokens.
+
+2. Why is position information necessary?
+
+Position information allows the model to
+distinguish the order of tokens. For example,
+dog bites man and man bites dog contain the
+same words but communicate different meanings.
+
+3. What does the lower-triangular matrix enforce?
+
+It ensures that each position can access only
+itself and previous positions. This prevents
+the model from accessing future tokens when
+predicting the next character.
