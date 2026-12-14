@@ -158,3 +158,95 @@ should reconstruct the original text exactly.
 BLOCK_SIZE controls the sequence length and
 maximum available context. BATCH_SIZE controls
 how many sequences are processed together.
+
+## Mission 03 - Make It Speak Badly
+
+### Checkpoint Evidence
+
+- Logits shape: torch.Size([32, 64, 65])
+- Trainable parameters: 4225
+- Initial loss: 4.6982
+- Loss after 20 steps: 4.4906
+- Loss after 500 steps: 2.5338
+- Text generation: Successful
+- Result: Mission 03 passed.
+
+### Experiment
+
+I trained two bigram models for 20 and 500 steps
+using identical initial weights, learning rates,
+starting tokens, and random seeds.
+
+I expected longer training to produce more
+recognizable character combinations and lower loss.
+
+### Actual Results
+
+Before training:
+
+
+J
+3u :Y3RJtbzDP'VFTwPGt'uY3UWdXR3LnqTCU,XptxcGY,uOhjZPImXEP-MAS-xKpGpOwisCbMI;IT3sDqrgZPptbAstPJ.WGIcTia3ZeKeTJ
+zRN$PJ&XHmKbgEmFi'jhps
+MvoiaxjYp.cNxF&X,lZHaFFghs3Lxxm:cTa;j-Hy.SejN NxieTw-vT'wuOEEhjce
+
+After 20 steps:
+
+
+J
+3u :Y3RJtbzDP'VFTwPGt'uYRmWdXR3LnqTCU,XptxcGY,uOhjZPImXEP-MAS-xKpGpOwisCbMI;IT3sDqrgZPptbAstPJ.WGIcTia3ZeKedJ
+zRN$PJ&XHmKbgEmFi'jhps
+MvoiaxjYpapDHcYu,lZHaFFghs3Lxxm:cTanj-Hy.Seju dFieTw-vT'wuOEEhjce
+
+After 500 steps:
+
+
+I
+O: asaRE:
+NDUp, te othut mWdXFarnd he, preckn,
+OLenthif o--wishelapiwisers we buroreanotsthelu.Whacody inde evyR:
+PEdVImangENofowhas
+SThind.
+UCENGr url hathapr me machan fHe.
+BUN d iere--d'durore ce
+
+### Interpretation
+
+The untrained model generated random letters,
+numbers, and punctuation.
+
+After 20 steps, the output remained mostly random.
+
+After 500 steps, the model produced more natural
+spacing and recognizable words such as he, we,
+hath, and me.
+
+The training loss decreased by approximately 46.1
+percent, demonstrating that the model learned
+statistical relationships between characters.
+
+The output remained incoherent because the bigram
+model only uses the current character to predict
+the next character.
+
+### Comprehension Questions
+
+1. Why build a bigram model first?
+
+It provides a simple baseline for understanding
+prediction, loss, optimization, and generation
+before introducing more complex architectures.
+
+2. What are logits?
+
+Logits are raw, unnormalized prediction scores.
+Softmax converts these scores into probabilities.
+
+3. What are the five important actions in the
+training loop?
+
+- Obtain a batch of training data.
+- Perform a forward pass and calculate loss.
+- Clear existing gradients.
+- Perform backpropagation.
+- Update weights using the optimizer.
