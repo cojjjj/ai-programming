@@ -352,3 +352,80 @@ It ensures that each position can access only
 itself and previous positions. This prevents
 the model from accessing future tokens when
 predicting the next character.
+
+## Mission 05 - Teach It What Matters
+
+### Checkpoint Evidence
+
+- Input shape: torch.Size([32, 64, 64])
+- Output shape: torch.Size([32, 64, 32])
+- Attention weights: torch.Size([32, 64, 64])
+- Attention normalization: Passed
+- Causal masking: Passed
+- Result: Mission 05 checkpoint passed.
+
+### Experiment
+
+I compared self-attention with the causal mask
+enabled and disabled using the same input
+embeddings and attention head.
+
+I expected removing the mask to allow positions
+to access future tokens.
+
+### Actual Results
+
+- Masked future attention: 0.0000
+- Unmasked future attention: 1031.0046
+- Unmasked future attention percentage:
+  50.34%
+
+![Attention comparison](mission05_attention.png)
+
+### Interpretation
+
+With the causal mask enabled, the attention map
+was lower triangular and future attention was zero.
+
+Removing the mask allowed attention weights
+above the diagonal, giving positions access
+to future characters.
+
+This creates data leakage because the model
+could access characters it is supposed to predict.
+
+A low training loss alone does not prove that
+a language model is correctly implemented.
+
+The attention map visualizes an internal weighting
+operation, not the thoughts of the model.
+
+This experiment tested attention behavior,
+not the training loss of a trained attention model.
+
+### Comprehension Questions
+
+1. What are query, key, and value?
+
+A query represents what information the current
+position is looking for.
+
+A key represents information used to determine
+how relevant a position is to a query.
+
+A value contains the information that is combined
+using the calculated attention weights.
+
+2. Why scale dot products by head_size ** -0.5?
+
+Scaling prevents dot products from becoming
+excessively large as the head dimension increases.
+This helps prevent softmax saturation and
+supports stable gradients during training.
+
+3. Why apply the mask before softmax?
+
+Applying the mask before softmax assigns negative
+infinity to prohibited positions. Softmax then
+converts those positions to zero probability
+while normalizing the allowed positions.
