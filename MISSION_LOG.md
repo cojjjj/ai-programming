@@ -429,3 +429,94 @@ Applying the mask before softmax assigns negative
 infinity to prohibited positions. Softmax then
 converts those positions to zero probability
 while normalizing the allowed positions.
+
+## Mission 06 - Assemble the Transformer
+
+### Checkpoint Evidence
+
+- Device: CUDA
+- Logits: torch.Size([32, 64, 65])
+- Initial loss: 4.3108
+- Parameters: 816,705
+- Finite loss: Passed
+- Result: Mission 06 checkpoint passed.
+
+### Architecture
+
+- Vocabulary size: 65
+- Context window: 64
+- Embedding dimensions: 128
+- Attention heads: 4
+- Transformer layers: 4
+- Feed-forward dimensions: 512
+- Dropout: 0.15
+- Residual connections
+- Layer normalization
+- Causal self-attention
+
+### Experiment
+
+I compared Transformer models containing one,
+two, and four layers without training them.
+
+All other architectural settings remained
+the same.
+
+I expected parameter counts to increase as
+additional Transformer blocks were added.
+
+### Actual Results
+
+- One layer: 223,041 parameters
+- Two layers: 420,929 parameters
+- Four layers: 816,705 parameters
+
+Each additional Transformer block adds
+197,888 parameters.
+
+### Interpretation
+
+The parameter count increased linearly with
+the number of Transformer blocks.
+
+Each additional block introduces its own
+attention projections, feed-forward network,
+and layer normalization parameters.
+
+The token embeddings, positional embeddings,
+final normalization, and output layer remain
+unchanged when depth increases.
+
+I predict the four-layer model will train
+more slowly because it requires additional
+computations during forward propagation
+and backpropagation.
+
+This is a prediction based on architecture,
+not a measured training-time result.
+
+### Comprehension Questions
+
+1. Why use multiple attention heads?
+
+Multiple attention heads allow the model to
+learn different relationships between tokens
+simultaneously. Each head has independent
+query, key, and value projections, allowing
+different patterns to be represented.
+
+2. What is the role of the feed-forward
+layer compared to attention?
+
+Attention allows information to move between
+token positions. The feed-forward network
+processes each position independently using
+nonlinear transformations, allowing the model
+to learn more complex representations.
+
+3. What is the purpose of residual connections?
+
+Residual connections preserve existing
+information by adding a layer's output to
+its original input. They also improve gradient
+flow, making deeper networks easier to train.
