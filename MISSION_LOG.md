@@ -520,3 +520,203 @@ Residual connections preserve existing
 information by adding a layer's output to
 its original input. They also improve gradient
 flow, making deeper networks easier to train.
+
+
+# Mission 07 - Bring It to Life
+
+## Checkpoint
+
+Status: PASSED
+
+- Model parameters: 816,705
+- GPU: NVIDIA Tesla T4
+- Training iterations: 3,000
+- Batch size: 32
+- Context window: 64
+- Learning rate: 0.0003
+- Optimizer: AdamW
+- Initial training loss: 4.3134
+- Initial validation loss: 4.3138
+- Final training loss: 1.6858
+- Final validation loss: 1.8431
+- Best validation loss: 1.8431
+- Best training step: 3000
+- Checkpoint: shakespeare_gpt.pt
+- Checkpoint size: 3.41 MB
+- Training time: 97.03 seconds
+
+Both training and validation losses remained finite
+and improved at every evaluation checkpoint.
+The generation function crops its input to the
+64-token context window and successfully generated
+300 additional characters.
+
+## Training Evidence
+
+![Training Graph](mission07_training.png)
+
+## Final Experiment
+
+### Change
+
+I compared a randomly initialized Transformer,
+a trained bigram model, and a trained Transformer
+using the identical prompt ROMEO: and generating
+300 additional characters from each model.
+
+### Expected Result
+
+I expected the random Transformer to produce
+unstructured characters, the bigram model to
+produce recognizable character combinations,
+and the trained Transformer to produce more
+structured Shakespeare-like dialogue.
+
+### Actual Results
+
+#### Random Transformer
+
+ROMEO:d,3u :';fJXbzDP'CnT-R-t'EaOUCdXRa;nq3CkSXp:xckJ,uuByI-ImXEg-NYS-xKl3pOwClCbMIIITP$YqsgGRpPNA,e?u.WGIcoEy;,eKeTJvJRd$PlIXcm&nNECFigwNpsIbThThN&mUawuHFgu,lZjTVFgpgXmtMm:cTq;r-HdCUejNFdFTTTu-OU'wuOoEhvcevu:Dwq&cxwFz,NygqcJ-vzee?sqmd,Bxe?Q;'?lmM-Dy?FnQTIaST$ylcNBDv:nN-;!mOPzW: ehvluXNO,TENVz-O:;UQXcu:$a
+
+#### Trained Bigram
+
+ROMEO:
+
+O: asaRE:
+NDUp, te othut mWdXFarnd he, preckn,
+OLenthif o--wishelapiwisers we buroreanotsthelu.Whacody inde evyR:
+PEdVImangENofowhas
+SThind.
+UCENGr url hathapr me machan fHe.
+BUN d iere--d'durore cense wince m3 aroqus t avest t, methj'? m; hy?
+
+
+TINSThyourBRGLONGof ind s hevalshe, ENVI an ndowe:
+L
+
+#### Trained Transformer
+
+ROMEO:
+Fir as fater, 'tway! the med that do keep:
+That us I wife a will lappits by well, or the
+shall priccoit; I'e king followman, you. Mystarliar:
+Un ter unly and we morm: have preaden disprecio'd hore?
+
+HENRY STARNI:
+That now evend to the 'elm; for what he would wind-;
+Who What this now the was down:
+T
+
+### Interpretation
+
+The random Transformer produced meaningless
+character combinations with inconsistent
+capitalization and punctuation.
+
+The trained bigram model produced recognizable
+words and fragments but struggled with spelling,
+sentence structure, and longer relationships.
+
+The trained Transformer produced more consistent
+capitalization, punctuation, dialogue formatting,
+and recognizable words. It independently generated
+a speaker heading, HENRY STARNI.
+
+Although the output was not fully coherent, it
+demonstrated that attention and context improved
+the model's ability to learn language patterns.
+
+## Temperature Experiment
+
+### Temperature 0.5
+
+ROMEO:
+For that that the worth a morring to here than our conse,
+And be a provence of the seak to seep the commines of my the conness
+The prove that say to he shall we morry have proves hears with wards in the will with words thee?
+
+CATER:
+And let the word hear are of the son thee the counters of the prov
+
+### Temperature 1.0
+
+ROMEO:
+Fir as fater, 'tway! the med that do keep:
+That us I wife a will lappits by well, or the
+shall priccoit; I'e king followman, you. Mystarliar:
+Un ter unly and we morm: have preaden disprecio'd hore?
+
+HENRY STARNI:
+That now evend to the 'elm; for what he would wind-;
+Who What this now the was down:
+T
+
+### Temperature 1.5
+
+ROMEO:
+Fir as fater; 'tnry! thus mody all olk,
+Youckn,
+Of I wifco--will lapviise.
+IfI havorgies
+That up than you, ade your laveman, you. Myst'shind.
+
+CAPHAMBED:
+Theght me mach notH Coesund; where brungshice,--
+wilt wet, woess thee? which ontu'elm; fhere is headlagB oln!-
+Good Whoervals:
+I kNow an your bea
+
+### Interpretation
+
+Temperature 0.5 produced more predictable words
+but increased repetition.
+
+Temperature 1.0 provided a balance between
+variation and recognizable language patterns.
+
+Temperature 1.5 produced more unusual spelling,
+capitalization, and character combinations.
+
+The results matched my expectations. Temperature
+changed the sampling distribution without
+changing the model's trained parameters.
+
+## Comprehension Questions
+
+### 1. What three questions must training answer?
+
+Training must determine whether the model is
+learning from its training data, whether it can
+generalize to unseen validation data, and whether
+its generated output demonstrates meaningful
+improvement.
+
+My training and validation losses decreased,
+and the generated text became more structured
+than the randomly initialized baseline.
+
+### 2. What does temperature change, and what
+does it not change?
+
+Temperature changes the probability distribution
+used when selecting the next token. Lower
+temperatures favor higher-probability tokens,
+while higher temperatures increase variation.
+
+Temperature does not change the model weights,
+training data, architecture, or learned knowledge.
+
+### 3. Why is this a base model, not a chatbot?
+
+This model was trained to predict the next
+character in Shakespeare's text. It was not
+instruction-tuned or trained to follow
+conversational instructions.
+
+It generates continuations of prompts rather
+than functioning as an assistant.
+
+## Mission Status
+
+COMPLETE
+
